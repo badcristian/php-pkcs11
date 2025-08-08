@@ -3,7 +3,9 @@
 ARG_ENABLE("pkcs11", "enable pkcs11 support", "no");
 
 if (PHP_PKCS11 != "no") {
-	EXTENSION("pkcs11", "pkcs11.c pkcs11object.c pkcs11key.c pkcs11keypair.c pkcs11module.c pkcs11signaturecontext.c pkcs11verificationcontext.c pkcs11digestcontext.c pkcs11encryptioncontext.c pkcs11decryptioncontext.c pkcs11mechanism.c pkcs11rsapssparams.c pkcs11rsaoaepparams.c pkcs11gcmparams.c pkcs11chacha20params.c pkcs11salsa20params.c pkcs11salsa20chacha20poly1305params.c pkcs11ecdh1deriveparams.c pkcs11session.c", true);
+	// The third parameter should be false for NTS builds, true for TS builds
+	// PHP_ZTS will be defined for thread-safe builds
+	EXTENSION("pkcs11", "pkcs11.c pkcs11object.c pkcs11key.c pkcs11keypair.c pkcs11module.c pkcs11signaturecontext.c pkcs11verificationcontext.c pkcs11digestcontext.c pkcs11encryptioncontext.c pkcs11decryptioncontext.c pkcs11mechanism.c pkcs11rsapssparams.c pkcs11rsaoaepparams.c pkcs11gcmparams.c pkcs11chacha20params.c pkcs11salsa20params.c pkcs11salsa20chacha20poly1305params.c pkcs11ecdh1deriveparams.c pkcs11session.c", PHP_PKCS11_SHARED);
 	
 	AC_DEFINE("HAVE_PKCS11", 1, "Have pkcs11 support");
 	
